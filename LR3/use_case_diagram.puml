@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+actor "Аудитор" as A0
+actor "Руководитель" as A1
+actor "Сервис доступа" as A2
+rectangle "Агент" {
+usecase "загрузить реестр CSV" as U0
+A0 -- U0
+usecase "найти пункт по дате платежа" as U1
+A0 -- U1
+usecase "сопоставить даты согласования и оплаты" as U2
+A0 -- U2
+usecase "открыть строку доказательства" as U3
+A0 -- U3
+usecase "создать черновик замечания" as U4
+A0 -- U4
+usecase "утвердить версию" as U5
+A1 -- U5
+usecase "вернуть замечание с комментарием" as U6
+A1 -- U6
+usecase "выгрузить утверждённый акт" as U7
+A1 -- U7
+usecase "просмотреть историю решений" as U8
+A2 -- U8
+usecase "отфильтровать спорные платежи" as U9
+A1 -- U9
+}
+U4 ..> U3 : <<include>>
+U9 ..> U8 : <<extend>>
+@enduml
